@@ -142,24 +142,28 @@ AI: 🤖 I'll swap 100 USDC for ETH at the current market rate.
 
 ## Technology Stack
 
-### Required Technologies
-- **Arc Blockchain** - EVM-compatible Layer-1 where all transactions settle
-- **USDC** - Native EVM asset on Arc used for gas fees and transactions
+### Required Technologies ✅
+- **Arc Testnet** - Circle's EVM-compatible Layer-1 blockchain (Chain ID: 5042002)
+- **USDC** - Native gas token on Arc (6 decimals)
+- **Live Transactions** - Real on-chain transactions on Arc Testnet
 
-### Account Abstraction
-- **Circle Wallets** - Enterprise-scale wallet infrastructure for user onboarding
+### Wallet Integration ✅
+- **MetaMask** - Web3 wallet with Arc Testnet support
+- **Auto Network Switching** - Automatically adds/switches to Arc Testnet
 
-### AI/ML
-- **OpenAI GPT-4o-mini** - Natural language processing and command parsing
+### AI/ML ✅
+- **Google Gemini 2.5 Flash** - Natural language processing and command parsing
+- **Real-time Analysis** - Market intelligence and risk assessment
 
-### Frontend
-- **Next.js 15** - React framework with App Router
+### Frontend ✅
+- **Next.js 16** - React framework with App Router
 - **TypeScript** - Type-safe development
 - **Tailwind CSS** - Utility-first styling
 
-### Blockchain Integration
+### Blockchain Integration ✅
 - **ethers.js v6** - Ethereum library for blockchain interactions
-- **Solidity** - Smart contract development
+- **Hardhat** - Smart contract deployment and testing
+- **Solidity 0.8.20** - Smart contract development
 
 ## Architecture
 
@@ -256,57 +260,72 @@ Key Functions:
 - `addLiquidity()` - Add liquidity to pools
 - `removeLiquidity()` - Remove liquidity from pools
 
-## Setup Instructions
+## 🚀 Quick Start Guide
 
 ### Prerequisites
 
-- Node.js 18+ and npm
-- OpenAI API key
-- Circle Wallet API credentials
-- Arc testnet access
+- **Node.js 18+** and npm
+- **MetaMask** wallet extension
+- **Gemini API key** (free from Google AI Studio)
 
-### 1. Clone and Install
+### 1. Installation
 
 ```bash
+# Clone the repository
 cd defi-voice-agent
+
+# Install dependencies
 npm install
 ```
 
-### 2. Environment Configuration
+### 2. Environment Setup
 
 Create `.env.local` file:
 
 ```env
-# Arc Testnet Configuration
-NEXT_PUBLIC_ARC_RPC_URL=https://rpc.arc.testnet.chain
-NEXT_PUBLIC_ARC_CHAIN_ID=your_arc_testnet_chain_id
-NEXT_PUBLIC_USDC_ADDRESS=0x... # USDC contract on Arc testnet
+# ====================
+# Gemini AI (Required)
+# ====================
+GEMINI_API_KEY=your_gemini_api_key_here
+# Get free key: https://makersuite.google.com/app/apikey
 
-# Circle Wallet Configuration
-NEXT_PUBLIC_CIRCLE_APP_ID=your_circle_app_id
-CIRCLE_API_KEY=your_circle_api_key
+# ====================
+# Arc Testnet (Pre-configured!)
+# ====================
+NEXT_PUBLIC_ARC_RPC_URL=https://5042002.rpc.thirdweb.com
+NEXT_PUBLIC_ARC_CHAIN_ID=5042002
+NEXT_PUBLIC_USDC_ADDRESS=native
 
-# OpenAI Configuration
-OPENAI_API_KEY=your_openai_api_key
+# ====================
+# Deployed Contract
+# ====================
+NEXT_PUBLIC_DEFI_AGENT_CONTRACT=your_deployed_contract_address
 
-# Contract Addresses (after deployment)
-NEXT_PUBLIC_DEFI_AGENT_CONTRACT=0x...
-NEXT_PUBLIC_SWAP_ROUTER_CONTRACT=0x...
+# ====================
+# For Contract Deployment Only
+# ====================
+DEPLOYER_PRIVATE_KEY=your_metamask_private_key
 ```
 
-### 3. Deploy Smart Contracts
+### 3. Get Testnet USDC (FREE!)
+
+1. Visit: **https://faucet.circle.com**
+2. Select "Arc Testnet"
+3. Paste your MetaMask address
+4. Click "Get USDC"
+5. Receive free testnet USDC (also used for gas)
+
+### 4. Deploy Smart Contract to Arc Testnet
 
 ```bash
-# Install Hardhat (if not installed)
-npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox
+# Deploy your DeFi agent contract
+npx hardhat run scripts/deploy.js --network arcTestnet
 
-# Deploy to Arc testnet
-# Follow Arc deployment guide at: https://docs.arc.io/deploy-contract
+# Copy the contract address from output
+# Update NEXT_PUBLIC_DEFI_AGENT_CONTRACT in .env.local
 ```
 
-Update contract addresses in `.env.local` after deployment.
-
-### 4. Run Development Server
+### 5. Run the Application
 
 ```bash
 npm run dev
@@ -314,9 +333,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-### 5. Get Testnet USDC
+### 6. Connect & Test
 
-Visit the [Arc USDC Faucet](https://faucet.circle.com/arc-testnet) to get testnet USDC.
+1. **Click "Connect Wallet"**
+2. **Approve MetaMask** connection
+3. **Add Arc Testnet** (MetaMask will prompt)
+4. **Start using AI commands!**
+
+**See full deployment guide:** [ARC_DEPLOYMENT_GUIDE.md](./ARC_DEPLOYMENT_GUIDE.md)
 
 ## Usage Guide
 

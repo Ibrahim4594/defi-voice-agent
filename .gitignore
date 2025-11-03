@@ -29,10 +29,16 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-# Vercel
-.vercel
-
 # Typescript
 *.tsbuildinfo
 next-env.d.ts
 nul
+
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+
+# Deployment artifacts
+deployments/
+scripts/deployed-addresses.json

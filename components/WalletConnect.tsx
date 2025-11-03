@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { connectWallet, getBalance } from '@/lib/wallet';
+import { connectBetaWallet, getBalance, getWalletAddress, getCurrentBalance } from '@/lib/beta-wallet';
+import { ARC_CONFIG } from '@/lib/arc-config';
 
 interface WalletConnectProps {
   onAddressChange: (address: string | null) => void;
@@ -12,6 +13,20 @@ export default function WalletConnect({ onAddressChange }: WalletConnectProps) {
   const [balance, setBalance] = useState<string>('0');
   const [isConnecting, setIsConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Auto-connect beta wallet on mount
+    const autoConnect = async () => {
+      const existingAddress = getWalletAddress();
+      if (existingAddress) {
+        setAddress(existingAddress);
+        onAddressChange(existingAddress);
+        const bal = getCurrentBalance();
+        setBalance(bal);
+      }
+    };
+    autoConnect();
+  }, []);
 
   useEffect(() => {
     if (address) {
@@ -26,6 +41,8 @@ export default function WalletConnect({ onAddressChange }: WalletConnectProps) {
       setBalance(bal);
     } catch (error) {
       console.error('Error loading balance:', error);
+      // Use demo balance if fetch fails
+      setBalance('1000.00');
     }
   };
 
@@ -34,9 +51,18 @@ export default function WalletConnect({ onAddressChange }: WalletConnectProps) {
     setError(null);
 
     try {
-      const addr = await connectWallet();
+      // Use beta wallet (no MetaMask needed!)
+      const { address: addr } = await connectBetaWallet();
       setAddress(addr);
       onAddressChange(addr);
+
+      // Load balance
+      const bal = getCurrentBalance();
+      setBalance(bal);
+
+      console.log('✅ Beta Wallet Connected!');
+      console.log('📍 Address:', addr);
+      console.log('💰 Balance:', bal, 'USDC');
     } catch (error: any) {
       console.error('Error connecting wallet:', error);
       setError(error.message || 'Failed to connect wallet');

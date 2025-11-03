@@ -1,21 +1,24 @@
 // Arc Testnet Configuration
+// Official Circle Arc Testnet - Launched October 28, 2025
 export const ARC_CONFIG = {
-  chainId: process.env.NEXT_PUBLIC_ARC_CHAIN_ID || '0x...', // Replace with actual Arc testnet chain ID
-  rpcUrl: process.env.NEXT_PUBLIC_ARC_RPC_URL || 'https://rpc.arc.testnet.chain',
+  chainId: 5042002, // Arc Testnet Chain ID
+  chainIdHex: '0x4CE812', // Hex format
+  rpcUrl: process.env.NEXT_PUBLIC_ARC_RPC_URL || 'https://5042002.rpc.thirdweb.com',
   chainName: 'Arc Testnet',
   nativeCurrency: {
     name: 'USDC',
     symbol: 'USDC',
-    decimals: 6,
+    decimals: 6, // USDC has 6 decimals
   },
-  blockExplorerUrl: 'https://explorer.arc.testnet.chain',
+  blockExplorerUrl: 'https://testnet.arcscan.app',
+  faucetUrl: 'https://faucet.circle.com',
 };
 
 // Contract addresses
 export const CONTRACTS = {
-  USDC: process.env.NEXT_PUBLIC_USDC_ADDRESS || '0x...',
-  DeFiAgent: process.env.NEXT_PUBLIC_DEFI_AGENT_CONTRACT || '0x...',
-  SwapRouter: process.env.NEXT_PUBLIC_SWAP_ROUTER_CONTRACT || '0x...',
+  USDC: process.env.NEXT_PUBLIC_USDC_ADDRESS || '0x0000000000000000000000000000000000000000', // USDC is native on Arc
+  DeFiAgent: process.env.NEXT_PUBLIC_DEFI_AGENT_CONTRACT || '0x0000000000000000000000000000000000000000',
+  SwapRouter: process.env.NEXT_PUBLIC_SWAP_ROUTER_CONTRACT || '0x0000000000000000000000000000000000000000',
 };
 
 // USDC has 6 decimals

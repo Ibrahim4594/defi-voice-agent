@@ -37,11 +37,16 @@ export default function Home() {
       {/* Particles Background */}
       <ParticlesBackground />
 
+      {/* Beta Wallet Banner */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 text-white py-2 px-4 text-center font-bold shadow-lg">
+        🧪 BETA MODE: Wallet auto-connects (No MetaMask needed!) 🚀
+      </div>
+
       {/* Onboarding Tutorial */}
       <OnboardingTutorial onComplete={() => {}} />
 
       {/* Main Content */}
-      <div className="relative z-10">
+      <div className="relative z-10 pt-10">
         {/* Header with animated gradient */}
         <div className="container mx-auto px-4 py-8">
           <div className="text-center mb-6 slide-in-up">

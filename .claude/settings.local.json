@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm:*)",
+      "WebSearch",
+      "WebFetch(domain:chainlist.org)",
+      "WebFetch(domain:thirdweb.com)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(QUICKSTART.md)",
+      "Bash(timeout 15 npm run dev:*)",
+      "Bash(taskkill:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

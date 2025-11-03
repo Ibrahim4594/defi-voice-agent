@@ -17,7 +17,7 @@ I've successfully updated your project to use **Google Gemini AI** instead of Op
 
 ### Your Gemini API Key is Already Set:
 ```
-GEMINI_API_KEY=AIzaSyCfwrTYMsvPuuhan09oro7UrObFyKjXc2s
+GEMINI_API_KEY=AIzaSyDZfsNbb0pzzhfyRDDdx1h8h8sQGGXrvTU
 ```
 
 ### Run the App (Server might already be running!):
